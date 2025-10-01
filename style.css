@@ -1,0 +1,167 @@
+body {
+    font-family: Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    margin: 0;
+    background-color: #f0f0f0;
+}
+
+h1 {
+    margin-bottom: 10px; /* Adjusted */
+}
+
+#timer {
+    font-size: 24px;
+    margin-bottom: 10px;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+#sudoku-board {
+    display: grid;
+    grid-template-columns: repeat(9, 50px);
+    grid-template-rows: repeat(9, 50px);
+    border: 3px solid #333;
+    box-shadow: 0 0 10px rgba(0,0,0,0.2);
+}
+
+.cell {
+    width: 50px;
+    height: 50px;
+    border: 1px solid #ccc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    box-sizing: border-box;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.cell.filled {
+    background-color: #e0e0e0;
+    font-weight: bold;
+}
+
+.border-right {
+    border-right: 2px solid #333 !important;
+}
+
+.border-bottom {
+    border-bottom: 2px solid #333 !important;
+}
+
+.cell.editable {
+    cursor: pointer;
+    color: #007bff;
+}
+
+.cell.editable:hover {
+    background-color: #d4edff;
+}
+
+.cell.highlight {
+    background-color: #a8d1ff;
+}
+
+.cell.error {
+    background-color: #f8d7da; /* Light red for validation */
+}
+
+.cell.rule-error {
+    color: #dc3545 !important; /* Red text for rule violation */
+}
+
+.buttons {
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#difficulty-buttons, .action-buttons {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+#difficulty-buttons span {
+    font-size: 16px;
+    margin-right: 10px;
+}
+
+button {
+    padding: 10px 15px;
+    font-size: 16px;
+    cursor: pointer;
+    border: none;
+    border-radius: 5px;
+    background-color: #007bff;
+    color: white;
+    margin: 0 5px;
+    transition: background-color 0.3s;
+}
+
+button:hover {
+    background-color: #0056b3;
+}
+
+#restart-btn {
+    background-color: #6c757d; /* Gray */
+}
+
+#restart-btn:hover {
+    background-color: #5a6268;
+}
+
+#check-solution-btn {
+    background-color: #ffc107;
+    color: #212529;
+}
+
+#check-solution-btn:hover {
+    background-color: #e0a800;
+}
+
+#number-counts {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 15px;
+    max-width: 470px;
+}
+
+.count-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    font-weight: bold;
+    width: 40px;
+    height: 40px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background-color: #fff;
+    position: relative;
+}
+
+.count-item span {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    font-size: 12px;
+    font-weight: bold;
+    background-color: #dc3545;
+    color: white;
+    width: 18px;
+    height: 18px;
+    line-height: 18px;
+    text-align: center;
+    border-radius: 50%;
+}
+
+.count-item.completed span {
+    background-color: #28a745;
+}
